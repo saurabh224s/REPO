@@ -18,7 +18,7 @@ Open the local URL printed by Streamlit. Upload PDF/TXT/Markdown documents and c
 
 - PDF, TXT, and Markdown ingestion with source/page metadata.
 - TF-IDF keyword retrieval included in the base installation.
-- Optional dense semantic retrieval using Sentence Transformers.
+- Dense semantic retrieval using Sentence Transformers (included in the standard installation).
 - Hybrid retrieval combining lexical and semantic scores.
 - Structured hosted AI summaries and evidence-grounded answers when configured.
 - Local extractive summary and answer fallback without an API key.
@@ -27,7 +27,7 @@ Open the local URL printed by Streamlit. Upload PDF/TXT/Markdown documents and c
 ## Enable semantic search
 
 ```bash
-pip install -r requirements-semantic.txt
+pip install -r requirements.txt
 ```
 
 The first semantic search downloads `sentence-transformers/all-MiniLM-L6-v2`. See [advanced setup](docs/ADVANCED_GUIDE.md).

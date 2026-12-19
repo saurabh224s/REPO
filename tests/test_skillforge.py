@@ -19,7 +19,7 @@ def test_word_count_skill_runs_and_records_success(tmp_path):
     result = SkillEngine(store).run("count words :: hello world from SkillForge")
     assert result["ok"] is True
     assert result["action"] == "word_count"
-    assert result["result"]["words"] == 5
+    assert result["result"]["words"] == 4
     assert store.skills[0].uses == 1
     assert store.skills[0].successes == 1
 

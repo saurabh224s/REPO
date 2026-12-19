@@ -62,7 +62,7 @@ def load_tasks(path: str | Path) -> list[ResearchTask]:
 
 def _contains_term(response: str, term: str) -> bool:
     escaped = re.escape(term.strip())
-    return bool(re.search(r"(?<!\\w)" + escaped + r"(?!\\w)", response, flags=re.IGNORECASE))
+    return bool(re.search(r"(?<!\w)" + escaped + r"(?!\w)", response, flags=re.IGNORECASE))
 
 def score_response(task: ResearchTask, response: str) -> dict[str, Any]:
     """Score required-term coverage; every term in a criterion must be present."""

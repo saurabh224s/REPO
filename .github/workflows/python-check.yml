@@ -19,6 +19,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
       - name: Compile
-        run: python -m compileall -q app.py paperlens skillforge tests
+        run: python -m compileall -q app.py paperlens skillforge pestolab tests
       - name: Unit tests
         run: python -m pytest -q

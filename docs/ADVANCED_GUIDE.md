@@ -14,7 +14,7 @@ pip install -r requirements.txt
 
 1. Keep the terminal open in the repository folder.
 2. Activate the virtual environment.
-3. Run `pip install -r requirements-semantic.txt`.
+3. Run `pip install -r requirements.txt`.
 4. Wait for installation to finish. PyTorch and transformer dependencies may take time and disk space.
 5. Run `streamlit run app.py`.
 6. Open the local Streamlit address in your browser.

@@ -20,7 +20,7 @@ Open the local URL printed by Streamlit. Upload PDF/TXT/Markdown documents and c
 - TF-IDF keyword retrieval included in the base installation.
 - Dense semantic retrieval using Sentence Transformers (included in the standard installation).
 - Hybrid retrieval combining lexical and semantic scores.
-- Structured hosted AI summaries and evidence-grounded answers when configured.
+- Structured hosted AI summaries and evidence-grounded answers when configured (OpenAI-compatible API).
 - Local extractive summary and answer fallback without an API key.
 - Retrieval experiments and automated unit tests.
 

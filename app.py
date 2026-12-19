@@ -7,6 +7,9 @@ from dataclasses import dataclass
 from typing import List, Optional
 
 import streamlit as st
+from dotenv import load_dotenv
+
+load_dotenv()
 from pypdf import PdfReader
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity

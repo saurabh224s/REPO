@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import io
 import re
+from collections import Counter
 from dataclasses import dataclass
 from typing import Optional
 
@@ -60,8 +61,11 @@ def build_passages(documents: list[tuple[str, bytes]]) -> list[Passage]:
 
 def _tfidf_scores(question: str, texts: list[str]):
     vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), max_features=50000)
-    matrix = vectorizer.fit_transform(texts + [question])
-    return cosine_similarity(matrix[-1], matrix[:-1]).ravel()
+    try:
+        matrix = vectorizer.fit_transform(texts + [question])
+        return cosine_similarity(matrix[-1], matrix[:-1]).ravel()
+    except ValueError:
+        return __import__("numpy").zeros(len(texts))
 
 
 def retrieve(question: str, passages: list[Passage], top_k: int = 5,
@@ -99,9 +103,7 @@ def summarize_extractive(text: str, max_sentences: int = 6) -> str:
     sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if len(s.strip()) > 35]
     if not sentences:
         return "Not enough extractable text to summarize. Scanned PDFs may need OCR."
-    frequencies = {}
-    for word in _words(text):
-        frequencies[word] = sum(1 for token in re.findall(r"[a-z0-9]{2,}", text.lower()) if token == word)
+    frequencies = Counter(re.findall(r"[a-z0-9]{2,}", text.lower()))
     ranked = []
     for i, sentence in enumerate(sentences):
         tokens = _words(sentence)

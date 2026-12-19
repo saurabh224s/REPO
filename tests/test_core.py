@@ -3,6 +3,17 @@ import pytest
 from paperlens.core import Passage, build_passages, recall_at_k, reciprocal_rank, retrieve, split_into_chunks, summarize_extractive
 
 
+class DummyEmbedder:
+    """Deterministic stand-in to test ranking logic without downloading a model."""
+    def encode(self, texts, normalize_embeddings=True, convert_to_numpy=True):
+        import numpy as np
+        vectors = []
+        for text in texts:
+            lower = text.lower()
+            vectors.append([1.0 if "neural" in lower else 0.0, 1.0 if "cat" in lower else 0.0])
+        return np.asarray(vectors, dtype=float)
+
+
 def test_chunking_covers_text_and_overlaps():
     text = " ".join(f"word{i}" for i in range(120))
     chunks = split_into_chunks(text, size=100, overlap=20)
@@ -37,6 +48,15 @@ def test_semantic_mode_requires_embedder():
         retrieve("meaning search", [Passage("semantic matching", "x", None, 1)], mode="semantic")
 
 
+def test_hybrid_retrieval_uses_semantic_embedder():
+    passages = [
+        Passage("Cats are mammals.", "cats.txt", None, 1),
+        Passage("Neural retrieval finds documents.", "neural.txt", None, 2),
+    ]
+    results = retrieve("neural search", passages, mode="hybrid", embedder=DummyEmbedder())
+    assert results[0][0].source == "neural.txt"
+
+
 def test_retrieval_metrics():
     assert recall_at_k({2, 4}, [1, 2, 3], 3) == 0.5
     assert reciprocal_rank({3}, [1, 2, 3]) == pytest.approx(1 / 3)
@@ -49,4 +69,4 @@ def test_extractive_summary_returns_source_text():
             "The approach can improve grounding but retrieval errors remain possible.")
     summary = summarize_extractive(text, max_sentences=2)
     assert summary
-    assert any(fragment in text for fragment in summary.split(". ") if fragment)
+    assert all(fragment in text for fragment in summary.split(". ") if fragment)

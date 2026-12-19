@@ -94,3 +94,19 @@ Links point to publisher or author-hosted paper pages. This repository contains 
 - **Limitations:** Embedding quality depends on the training objective, model, domain, language, and query/document task. Similarity is not the same as factual relevance.
 - **Project connection:** PaperLens uses a pretrained Sentence Transformers model for optional dense retrieval.
 
+
+## 7. Cumulative agentic skill creation through autonomous development and evolution (2026)
+
+- **Authors:** Xu Huang, Junwu Chen, Yuxing Fei, Zhuohan Li, Philippe Schwaller and Gerbrand Ceder.
+- **Venue:** *Nature Machine Intelligence*, volume 8 (December 2026), pages 1912–1926; published online 16 December 2026.
+- **Paper:** https://doi.org/10.1038/s42256-026-01350-5
+- **Preprint:** https://arxiv.org/abs/2512.23880
+- **Code:** https://github.com/CederGroupHub/CASCADE
+- **Core idea:** Move beyond fixed tool use toward agents that acquire, refine, store and reuse executable skills across tasks.
+- **Easy explanation:** Instead of solving every new problem from scratch, an AI should remember a useful procedure, check whether it worked, improve it, and reuse it next time.
+- **How it works:** CASCADE uses an Orchestrator, persistent session and consolidated memory, a SimpleSolver for straightforward tasks, and a multi-agent DeepSolver with research, execution, debugging and output-processing roles. Continuous learning and self-reflection support skill acquisition.
+- **Results:** The publisher abstract reports a 94.5% success rate on SciSkillBench for GPT-5 without memory, compared with 85.3% for Codex and 82.8% for OpenClaw with the same LLM backbone. It also reports cross-model reuse in which GPT-4.1-mini improves from 72.8% to 96.6% when retrieving skills built by GPT-5. These figures are specific to the authors' benchmark and experimental setup.
+- **Why it matters:** It studies how agent capabilities can accumulate over time, not just how an agent calls a fixed tool list.
+- **Limitations:** The benchmark focuses on materials science and chemistry; results depend on model backbones, tool access and infrastructure. Stored skills can be stale or unsafe and need validation. A public code repository does not remove the substantial setup required for full reproduction.
+- **Project connection:** [SkillForge](../docs/SKILLFORGE_GUIDE.md) is a safe local teaching prototype for persistent skill metadata, retrieval, execution of allowlisted actions and outcome tracking. It does not reproduce CASCADE, use LLM agents, or claim SciSkillBench performance.
+- **Data and software:** https://doi.org/10.6084/m9.figshare.30924998 and https://doi.org/10.5281/zenodo.23485029

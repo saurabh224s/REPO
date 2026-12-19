@@ -81,3 +81,16 @@ This catalog emphasizes papers that explain useful, implementable ideas. Summari
 ## Citation and reuse note
 
 Links point to publisher or author-hosted paper pages. This repository contains summaries written for learning; it does not redistribute the full papers. Always check the paper's license before reusing figures, tables, or full text.
+
+
+## 6. Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks (2019)
+
+- **Authors:** Nils Reimers and Iryna Gurevych.
+- **Paper:** https://arxiv.org/abs/1908.10084
+- **Core idea:** Fine-tune BERT-style models to produce sentence embeddings that can be compared efficiently using cosine similarity.
+- **Easy explanation:** Convert each sentence into a numeric fingerprint that captures meaning. Sentences with similar meanings should have fingerprints close to each other.
+- **How it works:** Siamese and triplet network structures train sentence representations so semantically related texts are close in vector space.
+- **Why it matters:** Sentence embeddings make semantic search practical without comparing every query against every document with a large cross-attention model.
+- **Limitations:** Embedding quality depends on the training objective, model, domain, language, and query/document task. Similarity is not the same as factual relevance.
+- **Project connection:** PaperLens uses a pretrained Sentence Transformers model for optional dense retrieval.
+

@@ -148,8 +148,8 @@ class SkillEngine:
 
     @staticmethod
     def _match_score(task: str, skill: Skill) -> float:
-        query_terms = set(tokenize(task))
-        trigger_terms = set(tokenize(" ".join([skill.name, skill.description, *skill.triggers])))
+        query_terms = {word for word in tokenize(task) if len(word) > 2 and word not in STOPWORDS}
+        trigger_terms = {word for word in tokenize(" ".join([skill.name, skill.description, *skill.triggers])) if len(word) > 2 and word not in STOPWORDS}
         if not query_terms or not trigger_terms:
             return 0.0
         overlap = len(query_terms & trigger_terms)

@@ -73,12 +73,12 @@ Activate it:
 
 **Windows PowerShell**
 ```powershell
-.venv\\Scripts\\Activate.ps1
+.venv\Scripts\Activate.ps1
 ```
 
 If PowerShell blocks activation, use Command Prompt instead:
 ```bat
-.venv\\Scripts\\activate.bat
+.venv\Scripts\activate.bat
 ```
 
 **macOS/Linux**
@@ -200,7 +200,7 @@ This mirrors the *concept* of cumulative skill reuse while leaving out CASCADE's
 
 - **`python` not found:** install Python and reopen the terminal; try `python3`.
 - **`No module named skillforge`:** run the command from the repository root and repeat `python -m pip install -e .`.
-- **PowerShell activation blocked:** use Command Prompt activation or run `.venv\\Scripts\\python.exe -m skillforge.cli demo` directly.
+- **PowerShell activation blocked:** use Command Prompt activation or run `.venv\Scripts\python.exe -m skillforge.cli demo` directly.
 - **A task has no matching skill:** include clear words such as `count words`, `keywords` or `summarize` before `::`.
 - **Want to reset the demo:** stop the program and delete `.skillforge/skills.json`; the next run recreates the default skills.
 - **JSON file looks corrupted:** move it aside and run the command again to create a fresh default store.

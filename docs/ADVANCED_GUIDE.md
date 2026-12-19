@@ -41,7 +41,7 @@ If model loading fails, PaperLens falls back to TF-IDF. Check the terminal for p
 
 1. Copy `.env.example` to a file named `.env`.
 2. Open `.env` in a text editor.
-3. Set `OPENAI_API_KEY`, `OPENAI_MODEL`, and, if needed, `OPENAI_BASE_URL`.
+3. Set `OPENAI_API_KEY`, `OPENAI_MODEL`, and, if needed, `OPENAI_BASE_URL`. The OpenAI Python client is installed with the main requirements.
 4. Save the file.
 5. Restart Streamlit.
 6. Upload a paper and use **Paper summaries** or **Find evidence and answer**.

@@ -50,8 +50,8 @@ def test_teach_rejects_unregistered_actions(tmp_path):
 
 def test_teach_adds_a_safe_skill(tmp_path):
     store = SkillStore(tmp_path / "skills.json")
-    store.add(Skill("custom-count", "Custom counter", "Count text length", ["length"], "word_count", ["Count."]))
-    result = SkillEngine(store).run("length :: one two three")
+    store.add(Skill("custom-count", "Custom counter", "Count text length", ["mytokenmeter"], "word_count", ["Count."]))
+    result = SkillEngine(store).run("mytokenmeter :: one two three")
     assert result["skill_id"] == "custom-count"
     assert result["result"]["words"] == 3
 

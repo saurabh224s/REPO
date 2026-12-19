@@ -75,3 +75,22 @@ The project is prepared for Streamlit Community Cloud, but is not deployed. Host
 ## Important limitations
 
 The semantic model is optional and requires a first-time download. Similarity scores are ranking signals, not proof. Hosted summaries/answers can be wrong and must be checked against original passages. SkillForge uses basic keyword overlap and deterministic toy actions; it is not an autonomous agent or a benchmark-validated reproduction of CASCADE. The projects are educational implementations, not benchmark-validated reproductions of the cited papers.
+
+
+## New research implementation: PESTO / PestoLab
+
+This repository now includes an educational brief on **PESTO (Paper-Extracted Surrogate Task Optimization)**, a December 2026 arXiv paper about training language models to guide research using focused paper-derived decision tasks and criterion-level rubrics.
+
+**PestoLab** is a small offline Python project that demonstrates the task/rubric representation and deterministic criterion scoring. It is not a reproduction of the paper's 27B-model SFT/RL training or reported results.
+
+Quick start from the repository root:
+
+```bash
+python -m pestolab.cli demo
+python -m pestolab.cli show --task-id literature-to-gap
+python -m pestolab.cli evaluate --task-id method-to-experiment --response "Compare with a baseline; include an ablation study, held-out validation set, and confidence intervals."
+```
+
+- [PESTO research brief and beginner explanation](docs/PESTO_RESEARCH_BRIEF.md)
+- [PestoLab complete click-by-click setup and usage guide](docs/PESTOLAB_GUIDE.md)
+- [Sample research-decision tasks and rubrics](examples/pesto_tasks.json)

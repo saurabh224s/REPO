@@ -110,3 +110,20 @@ Links point to publisher or author-hosted paper pages. This repository contains 
 - **Limitations:** The benchmark focuses on materials science and chemistry; results depend on model backbones, tool access and infrastructure. Stored skills can be stale or unsafe and need validation. A public code repository does not remove the substantial setup required for full reproduction.
 - **Project connection:** [SkillForge](../docs/SKILLFORGE_GUIDE.md) is a safe local teaching prototype for persistent skill metadata, retrieval, execution of allowlisted actions and outcome tracking. It does not reproduce CASCADE, use LLM agents, or claim SciSkillBench performance.
 - **Data and software:** https://doi.org/10.6084/m9.figshare.30924998 and https://doi.org/10.5281/zenodo.23485029
+
+
+## 8. Training LLMs to Guide Research by Studying AI Research Papers (PESTO, 2026)
+
+- **Authors:** Yuxiao Qu, David Acuna, Jan Kautz, Ruslan Salakhutdinov and Aviral Kumar.
+- **Venue:** arXiv preprint, arXiv:2612.15445; submitted 9 December 2026.
+- **Paper:** https://arxiv.org/abs/2612.15445
+- **Project:** https://cohenqu.github.io/pesto.github.io/
+- **Model collection:** https://huggingface.co/collections/CMU-AIRe/pesto
+- **Core idea:** Turn research decisions found in scientific papers into focused surrogate tasks and evaluate model responses with criterion-level rubrics; train with supervised fine-tuning followed by rubric-guided reinforcement learning.
+- **Easy explanation:** Teach a model research one small decision at a time—find a gap, suggest a method, plan a test, interpret results—and score each answer against a checklist.
+- **How it works:** Extract paper-derived question/reference-answer tasks, create rubrics, perform SFT on one paper split and rubric-guided RL on a separate split. Rewards are based on the fraction of rubric criteria satisfied.
+- **Results:** The paper reports mean held-out rubric score increasing from 41.02% for Qwen3.6-27B base to 54.02% for PESTO. It also reports better outcomes in fixed-objective proposal experiments and an open-ended AI Engram extension case study. These are results under the paper's protocols, not general guarantees.
+- **Limitations:** The main RL run used 10,000 optimizer updates and approximately two weeks on 16 GPU nodes. Rubric quality and model judges can bias evaluation; compute limits constrained some ablations. Sampled proposals do not establish population-level novelty. The arXiv metadata page does not itself provide a complete official training-code repository link.
+- **Project connection:** [PestoLab](../docs/PESTOLAB_GUIDE.md) demonstrates focused research tasks and criterion-level scoring using local JSON and deterministic phrase matching. It does not train a model, use LLM judges, or reproduce the reported results.
+- **Full explanation:** [PESTO research brief](../docs/PESTO_RESEARCH_BRIEF.md).
+

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source_note": "Illustrative teaching tasks authored for this repository; not extracted training data from PESTO.",
+  "tasks": [
+    {"id":"literature-to-gap","stage":"literature_gap","title":"Turn literature observations into a research gap",
+     "context":"Several existing systems use fixed-size context windows and report average benchmark scores, but do not analyze long-tail failures.",
+     "prompt":"State a testable research gap and explain why it matters. Distinguish the gap from a vague claim that more research is needed.",
+     "criteria":[
+       {"id":"specific-gap","description":"Identifies a specific missing capability or untested condition.","required_terms":["long-tail","failure"],"weight":1.0},
+       {"id":"testable","description":"Makes the gap empirically testable.","required_terms":["measure","benchmark"],"weight":1.0},
+       {"id":"significance","description":"Explains the practical or scientific consequence.","required_terms":["reliability"],"weight":1.0}]},
+    {"id":"method-to-experiment","stage":"experiment_design","title":"Design an experiment for a proposed method",
+     "context":"A proposed retrieval method claims to improve evidence selection for long technical documents.",
+     "prompt":"Design a compact experiment that can test the claim and isolate which components matter.",
+     "criteria":[
+       {"id":"baseline","description":"Includes a meaningful baseline for comparison.","required_terms":["baseline"],"weight":1.0},
+       {"id":"ablation","description":"Includes an ablation to isolate components.","required_terms":["ablation study"],"weight":1.0},
+       {"id":"heldout","description":"Uses held-out evaluation data.","required_terms":["held-out validation set"],"weight":1.0},
+       {"id":"uncertainty","description":"Reports uncertainty or variation.","required_terms":["confidence intervals"],"weight":1.0}]},
+    {"id":"results-to-analysis","stage":"result_interpretation","title":"Interpret a mixed experimental result",
+     "context":"A new method improves average accuracy but performs worse on a small subgroup and has higher inference cost.",
+     "prompt":"Interpret the result without overstating the claim. Identify trade-offs and a follow-up analysis.",
+     "criteria":[
+       {"id":"aggregate","description":"Acknowledges the aggregate improvement.","required_terms":["average accuracy"],"weight":1.0},
+       {"id":"subgroup","description":"Examines subgroup regression.","required_terms":["subgroup"],"weight":1.0},
+       {"id":"cost","description":"Acknowledges computational cost.","required_terms":["inference cost"],"weight":1.0},
+       {"id":"followup","description":"Proposes a targeted follow-up.","required_terms":["follow-up analysis"],"weight":1.0}]}
+  ]
+}

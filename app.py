@@ -17,15 +17,24 @@ def load_embedding_model(model_name: str):
     from sentence_transformers import SentenceTransformer
     return SentenceTransformer(model_name)
 
+def setting(name: str, default=None):
+    value = os.getenv(name)
+    if value:
+        return value
+    try:
+        return st.secrets.get(name, default)
+    except Exception:
+        return default
+
 def optional_llm(messages):
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = setting("OPENAI_API_KEY")
     if not api_key:
         return None
     try:
         from openai import OpenAI
-        client = OpenAI(api_key=api_key, base_url=os.getenv("OPENAI_BASE_URL") or None)
+        client = OpenAI(api_key=api_key, base_url=setting("OPENAI_BASE_URL") or None)
         result = client.chat.completions.create(
-            model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+            model=setting("OPENAI_MODEL", "gpt-4o-mini"),
             temperature=0,
             messages=messages,
         )

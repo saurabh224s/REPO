@@ -1,0 +1,20 @@
+{
+  "description": "Small illustrative tasks for SkillForge. These are not the SciSkillBench benchmark.",
+  "tasks": [
+    {
+      "request": "count words",
+      "input": "A reusable skill can save a validated procedure for another session.",
+      "expected_action": "word_count"
+    },
+    {
+      "request": "extract keywords",
+      "input": "Persistent memory supports cumulative learning in AI agents.",
+      "expected_action": "extract_keywords"
+    },
+    {
+      "request": "summarize",
+      "input": "An agent can store a useful procedure after a successful task. Later, a related request can retrieve and reuse that procedure.",
+      "expected_action": "extractive_summary"
+    }
+  ]
+}
